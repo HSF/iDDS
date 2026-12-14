@@ -58,7 +58,7 @@ class Cacher(IDDSController):
         return self.generate_http_response(HTTP_STATUS_CODE.OK, data={'filename': filename})
 
     def get(self, filename):
-        """ donwload file.
+        """ download file.
         HTTP Success:
             200 OK
         HTTP Error:

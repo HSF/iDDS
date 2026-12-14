@@ -84,7 +84,7 @@ class Transformer:
 
     def get_broker_info_from_panda_server(self):
         """
-        Get broker infomation from the iDDS server through PanDA service.
+        Get broker information from the iDDS server through PanDA service.
         :returns broker_info: `dict` broker information.
             {'transformer_broker': ,
              'transformer_broadcast_broker': transformer_broadcast_broker,

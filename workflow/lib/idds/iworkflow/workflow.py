@@ -494,7 +494,7 @@ class WorkflowContext(Context):
 
     def get_broker_info_from_idds_server(self):
         """
-        Get broker infomation from the iDDS server.
+        Get broker information from the iDDS server.
 
         :raise Exception when failing to get broker information.
         """
@@ -514,7 +514,7 @@ class WorkflowContext(Context):
 
     def get_broker_info_from_panda_server(self):
         """
-        Get broker infomation from the iDDS server through PanDA service.
+        Get broker information from the iDDS server through PanDA service.
 
         :raise Exception when failing to get broker information.
         """
@@ -1150,7 +1150,7 @@ class Workflow(Base):
 
     @multi_jobs_kwargs_list.setter
     def multi_jobs_kwargs_list(self, value):
-        raise Exception("Not allwed to update multi_jobs_kwargs_list")
+        raise Exception("Not allowed to update multi_jobs_kwargs_list")
 
     def to_dict(self):
         func = self._func
@@ -1391,7 +1391,7 @@ class Workflow(Base):
             self.logger.error(f"Failed to run function: {ex}")
             self.logger.error(traceback.format_exc())
         except:
-            self.logger.error("Unknow error")
+            self.logger.error("Unknown error")
             self.logger.error(traceback.format_exc())
         self.logger.info(f"finish workflow run() with ret: {ret}.")
         return ret

@@ -41,7 +41,7 @@ class RequestClient(BaseRestClient):
 
         :param kwargs: attributes of the request.
 
-        :raise exceptions if it's not registerred successfully.
+        :raise exceptions if it's not registered successfully.
         """
         path = self.REQUEST_BASEURL
         # url = self.build_url(self.host, path=path + '/')

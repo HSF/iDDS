@@ -148,7 +148,7 @@ class ATLASCondorWork(Work):
         cmd = "condor_submit " + jdl_file
         status, output, error = run_command(cmd)
         jobid = None
-        self.logger.info("submiting the job to cluster: %s" % cmd)
+        self.logger.info("submitting the job to cluster: %s" % cmd)
         self.logger.info("status: %s, output: %s, error: %s " % (status, output, error))
         if status == 0 or str(status) == '0':
             if output and 'submitted to cluster' in output:

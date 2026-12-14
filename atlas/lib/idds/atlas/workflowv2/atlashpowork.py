@@ -56,7 +56,7 @@ class ATLASHPOWork(ATLASCondorWork):
         :param other_input_collections: List of the input collections.
         :param output_collections: List of the output collections.
         # :param workflow: The workflow the current work belongs to.
-        :param method: The HPO methd to use. It can be 'nevergrad', 'container' or 'sandbox'.
+        :param method: The HPO method to use. It can be 'nevergrad', 'container' or 'sandbox'.
         :param sandbox: The sandbox to be uploaded or the container path.
         :param executable: The executable command.
         :param arguments: The arguments for the executable.

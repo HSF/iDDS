@@ -10,7 +10,7 @@ in a daemon mode to process the requests.
 
 In this model, the Restful service is used to register and query requests. It also
 provides a catalog service for users to retrieve required collections or contents.
-In the daemon mode, an agent Clerk works to manage requests and covert requests to
+In the daemon mode, an agent Clerk works to manage requests and convert requests to
 workflow. The agent Marshaller works to manage workflow and split workflow to works,
 where one work is one transformation. The workflow management includes DAG management.
 The transformer works to query input replicas from DDMs, maps inputs to different

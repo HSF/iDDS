@@ -365,7 +365,7 @@ DAG relationships
 ~~~~~~~~~~~~~~~~~~~~~
 
 Here it returns the request information with dag relationships.
-It returns a list of works. For every work, it returns "work" for work data and "next_works" for its followings(if existing).
+It returns a list of works. For every work, it returns "work" for work data and "next_works" for its following works (if existing).
 
 .. code-block:: python
 

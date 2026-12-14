@@ -418,7 +418,7 @@ class RequestAbort(IDDSController):
 
 
 class RequestClose(IDDSController):
-    """ Clsoe Request. """
+    """ Close Request. """
 
     def put(self, request_id, workload_id=None):
         """ Close the request.

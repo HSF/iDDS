@@ -39,7 +39,7 @@ def get_contents(coll_scope=None, coll_name=None, request_id=None, workload_id=N
     :param coll_name: name of the collection.
     :param request_id: the request id.
     :param workload_id: The workload_id of the request.
-    :param relation_type: The relation type between the collection and transform: input, outpu, logs and etc.
+    :param relation_type: The relation type between the collection and transform: input, output, logs and etc.
 
     :returns: dict of contents
     """

@@ -69,7 +69,7 @@ def update_conditions(conditions, session=None):
     """
     Update conditions.
 
-    :param conditions: Condtions as a list of dict.
+    :param conditions: Conditions as a list of dict.
     :param session: The database session.
     """
     orm_conditions.update_conditions(conditions=conditions, session=session)

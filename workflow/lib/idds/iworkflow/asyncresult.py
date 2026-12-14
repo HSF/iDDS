@@ -265,7 +265,7 @@ class AsyncResult(Base):
 
     @is_all_results_available.setter
     def is_all_results_available(self, value):
-        raise Exception(f"{self.internal_id} Not allowd to set is_all_results_available")
+        raise Exception(f"{self.internal_id} Not allowed to set is_all_results_available")
 
     @property
     def is_stop(self):
@@ -273,7 +273,7 @@ class AsyncResult(Base):
 
     @is_stop.setter
     def is_stop(self, value):
-        raise Exception(f"{self.internal_id} Not allowd to set is_stop")
+        raise Exception(f"{self.internal_id} Not allowed to set is_stop")
 
     @property
     def is_finished(self):
@@ -285,7 +285,7 @@ class AsyncResult(Base):
 
     @is_finished.setter
     def is_finished(self, value):
-        raise Exception(f"{self.internal_id} Not allowd to set is_finished")
+        raise Exception(f"{self.internal_id} Not allowed to set is_finished")
 
     @property
     def is_subfinished(self):
@@ -297,7 +297,7 @@ class AsyncResult(Base):
 
     @is_subfinished.setter
     def is_subfinished(self, value):
-        raise Exception(f"{self.internal_id} Not allowd to set is_subfinished")
+        raise Exception(f"{self.internal_id} Not allowed to set is_subfinished")
 
     @property
     def is_failed(self):
@@ -309,7 +309,7 @@ class AsyncResult(Base):
 
     @is_failed.setter
     def is_failed(self, value):
-        raise Exception(f"{self.internal_id} Not allowd to set is_failed")
+        raise Exception(f"{self.internal_id} Not allowed to set is_failed")
 
     @property
     def is_terminated(self):
@@ -317,7 +317,7 @@ class AsyncResult(Base):
 
     @is_terminated.setter
     def is_terminated(self, value):
-        raise Exception(f"{self.internal_id} Not allowd to set is_terminated")
+        raise Exception(f"{self.internal_id} Not allowed to set is_terminated")
 
     @property
     def results(self):

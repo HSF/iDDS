@@ -13,7 +13,7 @@ Task Level DAG
 A Task level DAG is represented as a Workflow object which is composed of
 multiple Work template objects and their relationship with condition branches, as shown below.
 A Work template is a placeholder to generate new Work objects by assigning values for pre-defined parameters.
-The condition will be evaluated when a work's status has changed, the following work will be triggerred based on the conditions.
+The condition will be evaluated when a work's status has changed, the following work will be triggered based on the conditions.
 
 1. When a work generates some new outputs, trigger to generate new jobs for the following work.
 2. When a work is terminated, trigger to create new work or terminate the workflow based on condition evaluation.

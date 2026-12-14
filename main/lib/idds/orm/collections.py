@@ -272,7 +272,7 @@ def get_collections(scope=None, name=None, request_id=None, workload_id=None, tr
     :param request_id: The request id.
     :param workload_id: The workload id.
     :param transform_id: list of transform id related to this collection.
-    :param relation_type: The relation type between this collection and the transform: Input, Ouput and Log.
+    :param relation_type: The relation type between this collection and the transform: Input, Output and Log.
     :param to_json: return json format.
     :param session: The database session in use.
 

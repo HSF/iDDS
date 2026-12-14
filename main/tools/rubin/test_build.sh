@@ -3,7 +3,7 @@
 CurrentDir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 echo "Current dir: `pwd`"
-echo "Curent dir contents:"
+echo "Current dir contents:"
 ls
 
 echo "PATH: $PATH"
@@ -26,7 +26,7 @@ pip install --no-deps . --prefix $CurrentDir
 cd ..
 
 echo "Current dir: `pwd`"
-echo "Curent dir contents:"
+echo "Current dir contents:"
 ls
 
 python_install_path=$(python -c "from distutils.sysconfig import get_python_lib; print(get_python_lib(prefix='$CurrentDir'))")

@@ -2040,9 +2040,9 @@ class WorkflowBase(Base):
             self.log_debug("Work %s has condition dependencies %s" % (work.get_internal_id(), self.work_conds[work.get_internal_id()]))
             for cond_id in self.work_conds[work.get_internal_id()]:
                 cond = self.conditions[cond_id]
-                # self.log_debug("Work %s has condition dependencie %s" % (work.get_internal_id(),
+                # self.log_debug("Work %s has condition dependency %s" % (work.get_internal_id(),
                 #                                                          json_dumps(cond, sort_keys=True, indent=4)))
-                self.log_debug("Work %s has condition dependencie %s" % (work.get_internal_id(), cond.get_internal_id()))
+                self.log_debug("Work %s has condition dependency %s" % (work.get_internal_id(), cond.get_internal_id()))
 
                 self.enable_next_works(work, cond)
 

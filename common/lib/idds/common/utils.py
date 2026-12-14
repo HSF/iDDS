@@ -916,7 +916,7 @@ def report_availability(availability):
         else:
             print("availability: %s" % str(availability))
     except Exception as ex:
-        error = "Failed to report availablity: %s" % str(ex)
+        error = "Failed to report availability: %s" % str(ex)
         print(error)
         logging.debug(error)
 

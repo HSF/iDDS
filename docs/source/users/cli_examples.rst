@@ -260,7 +260,7 @@ Below is an example for hyperparameter optimization
 
     from idds.client.clientmanager import ClientManager
     host = 'https://iddsserver.cern.ch:443/idds'
-    clientmanager = ClientManager(host=host)     # here the host will overwirte the host defined in the configurations.
+    clientmanager = ClientManager(host=host)     # here the host will overwrite the host defined in the configurations.
 
     # clientmanager = ClientManager()  #  if idds.cfg is configured with [rest] host.
 

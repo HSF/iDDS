@@ -59,7 +59,7 @@ Monitor: https://bigpanda.cern.ch/idds/
     a. Finished: All files are processed.
     b. Transforming: Some files are still under processing.
 
-2. in_status: Input dataset status. If the input dataset is not closed, it means it's still possible that some other system will add more files to the input dataset. So iDDS will monitor whehter there are new files added to this input dataset.
+2. in_status: Input dataset status. If the input dataset is not closed, it means it's still possible that some other system will add more files to the input dataset. So iDDS will monitor whether there are new files added to this input dataset.
 3. in_total_files: Total number of files in the input dataset.
 4. in_processed_files: Total number of files handled by iDDS(Files that are used as input in an iDDS transformation).
 5. out_status: The status of the output dataset. It will be closed(the transform will be finished) when:
