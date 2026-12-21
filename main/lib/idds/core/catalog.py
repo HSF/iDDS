@@ -370,7 +370,7 @@ def get_contents(coll_scope=None, coll_name=None, coll_id=[], request_id=None, w
     :param request_id: the request id.
     :param workload_id: The workload_id of the request.
     :param transform_id: The transform id related to this collection.
-    :param relation_type: The relation type between the collection and transform: input, outpu, logs and etc.
+    :param relation_type: The relation type between the collection and transform: input, output, logs and etc.
     :param to_json: return json format.
     :param session: The database session in use.
 

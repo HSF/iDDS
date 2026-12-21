@@ -141,7 +141,7 @@ However, to avoid the global parameters overwrite the work's private attributes,
     workflow1.add_work(work1, initial=False)
     workflow1.add_work(work2, initial=False)
 
-    # global paraeters
+    # global parameters
     workflow1.set_global_parameters({'user_attr1': 1, 'user_attr2': 2})
 
     # sliced global parameters

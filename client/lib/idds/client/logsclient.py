@@ -37,7 +37,7 @@ class LogsClient(BaseRestClient):
 
     def download_logs(self, workload_id=None, request_id=None, dest_dir='./', filename=None):
         """
-        Donwload log files.
+        Download log files.
 
         :param workload_id: The workload id.
         :param request_id: The request id.

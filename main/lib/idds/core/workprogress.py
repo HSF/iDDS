@@ -137,7 +137,7 @@ def get_workprogresses_by_status(status, period=None, locking=False, bulk_size=N
     Get workprogresses.
 
     :param status: list of status of the workprogress data.
-    :param locking: Wheter to lock workprogresses to avoid others get the same workprogress.
+    :param locking: Whether to lock workprogresses to avoid others get the same workprogress.
     :param bulk_size: Size limitation per retrieve.
     :param to_json: whether to return json format.
 

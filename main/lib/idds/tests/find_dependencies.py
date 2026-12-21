@@ -47,7 +47,7 @@ def get_transform_id(collections, coll_id):
 def get_dep_link(collections, contents, request_id, transform_id, coll_id, scope, name, step=1):
     deps = get_input_dep(contents, request_id, transform_id, coll_id, scope, name)
     print("Step: %s" % step)
-    print("(%s, %s, %s, %s, %s) depents on %s" % (request_id, transform_id, coll_id, scope, name, deps))
+    print("(%s, %s, %s, %s, %s) depends on %s" % (request_id, transform_id, coll_id, scope, name, deps))
     step += 1
     for dep in deps:
         coll_id = dep['coll_id']

@@ -64,7 +64,7 @@ class CacherClient(BaseRestClient):
 
     def download(self, filename):
         """
-        Donwload from the Cacher service.
+        Download from the Cacher service.
 
         :param filename: The name of the file.
 

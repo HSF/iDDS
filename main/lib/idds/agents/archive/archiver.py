@@ -44,7 +44,7 @@ class Archiver(BaseAgent):
                       RequestStatus.Suspended, RequestStatus.Expired]
             request_id = core_requests.get_last_request_id(older_than=self.older_than, status=status)
             if request_id:
-                self.logger.info("cleaning old mesages older than request id %s" % request_id)
+                self.logger.info("cleaning old messages older than request id %s" % request_id)
                 core_messages.clean_old_messages(request_id=request_id)
         except Exception as ex:
             self.logger.error(ex)

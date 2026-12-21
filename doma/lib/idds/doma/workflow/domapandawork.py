@@ -522,7 +522,7 @@ class DomaPanDAWork(Work):
                         task_id = int(ret_string)
                     return task_id, None
                 except Exception as ex:
-                    self.logger.warn("task id is not retruned: (%s) is not task id: %s" % (return_code[1][1], str(ex)))
+                    self.logger.warn("task id is not returned: (%s) is not task id: %s" % (return_code[1][1], str(ex)))
                     # jediTaskID=26468582
                     if return_code[1][1] and isinstance(return_code[1][1], str) and 'jediTaskID=' in return_code[1][1]:
                         parts = return_code[1][1].split(" ")

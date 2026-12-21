@@ -16,7 +16,7 @@ DictClass is designed to automatically convert all attributes of the class to a 
 and convert it back from the json dictionary to the class. The Workflow and Work classes are
 inherited from this class. In this way, the Workflow and Work can be transmitted from client to
 Rest service and be saved to database, in a json format. When reading, this json format can be
-converted back to Workflow or Work instance, which simplies the handings in the following step.
+converted back to Workflow or Work instance, which simplifies the handling in the following step.
 
 Workflow
 ~~~~~~~~

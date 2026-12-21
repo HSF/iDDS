@@ -328,7 +328,7 @@ class ATLASPandaWork(Work):
                         coll.coll_type = coll_type
                         return coll
                 except Exception as ex:
-                    self.logger.warn("Faield to get the dataset information(%s:%s) from Panda: %s" % (coll.scope, coll.name, str(ex)))
+                    self.logger.warn("Failed to get the dataset information(%s:%s) from Panda: %s" % (coll.scope, coll.name, str(ex)))
 
                 coll.coll_metadata['bytes'] = 0
                 coll.coll_metadata['total_files'] = 0
@@ -510,7 +510,7 @@ class ATLASPandaWork(Work):
                         task_id = int(ret_string)
                     return task_id, None
                 except Exception as ex:
-                    self.logger.warn("task id is not retruned: (%s) is not task id: %s" % (return_code[1][1], str(ex)))
+                    self.logger.warn("task id is not returned: (%s) is not task id: %s" % (return_code[1][1], str(ex)))
                     # jediTaskID=26468582
                     if return_code[1][1] and isinstance(return_code[1][1], str) and 'jediTaskID=' in return_code[1][1]:
                         parts = return_code[1][1].split(" ")

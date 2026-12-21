@@ -793,7 +793,7 @@ class Work(Base):
 
     @multi_jobs_kwargs_list.setter
     def multi_jobs_kwargs_list(self, value):
-        raise Exception("Not allwed to update multi_jobs_kwargs_list")
+        raise Exception("Not allowed to update multi_jobs_kwargs_list")
 
     def get_work_tag(self):
         return self._context.workflow_type.name
@@ -1043,7 +1043,7 @@ class Work(Base):
             return tf['status']
         else:
             self.logger.info(f"Get transform status (request_id: {request_id}, transform_id: {transform_id}, internal_id: {self.internal_id}) from PanDA-iDDS: {tf}")
-            raise Exception(f"Wrong transfrom status: {tf}")
+            raise Exception(f"Wrong transform status: {tf}")
 
     def get_status_from_idds_server(self):
         from idds.client.clientmanager import ClientManager
@@ -1278,7 +1278,7 @@ class Work(Base):
                 # time.sleep(10)
                 ret = self._async_ret.wait_results(timeout=10)
                 if ret:
-                    self.logger.info("Recevied result: %s" % str(ret))
+                    self.logger.info("Received result: %s" % str(ret))
                     break
                 if self._async_ret.waiting_result_terminated:
                     self.logger.info("waiting_result_terminated is set, Received result is: %s" % str(ret))
@@ -1359,7 +1359,7 @@ class Work(Base):
             self.logger.error(f"Failed to run function: {ex}")
             self.logger.error(traceback.format_exc())
         except:
-            self.logger.error("Unknow error")
+            self.logger.error("Unknown error")
             self.logger.error(traceback.format_exc())
         self.logger.info(f"finish work run() with ret: {ret}")
         return ret

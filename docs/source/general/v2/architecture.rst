@@ -2,7 +2,7 @@ Architecture
 ==============
 
 The iDDS is implemented in a distributed architecture. It composed of Daemons Agents,
-RESTful serivces, User Interface and External Plugins.
+RESTful services, User Interface and External Plugins.
 
 .. image:: ../../images/v2/idds_structure.jpg
       :alt: iDDS Architecture

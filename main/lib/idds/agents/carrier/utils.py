@@ -683,7 +683,7 @@ def handle_new_processing(processing, agent_attributes, func_site_to_cloud=None,
                                                input_dependency_coll_ids=input_dependency_coll_ids,
                                                logger=logger, log_prefix=log_prefix)
     if not ret_new_contents_chunks:
-        logger.debug(log_prefix + "handle_new_processing: no new contnets")
+        logger.debug(log_prefix + "handle_new_processing: no new contents")
 
     if executors is None:
         for ret_new_contents in ret_new_contents_chunks:

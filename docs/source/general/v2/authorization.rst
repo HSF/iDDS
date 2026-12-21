@@ -1,7 +1,7 @@
 Authorization
 ==============
 
-The iDDS currently supports both x509_proxy and oidc based authroization.
+The iDDS currently supports both x509_proxy and oidc based authorization.
 
 509_proxy
 ~~~~~~~~~~

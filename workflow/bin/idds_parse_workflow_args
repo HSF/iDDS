@@ -88,7 +88,7 @@ fi
     return script
 
 
-# This part is possbile to run on SL7 with python2
+# This part is possible to run on SL7 with python2
 def decode_base64(sb, remove_quotes=False):
     try:
         if isinstance(sb, str):
@@ -102,7 +102,7 @@ def decode_base64(sb, remove_quotes=False):
         else:
             return sb
         decode_str = base64.b64decode(sb_bytes).decode("utf-8")
-        # remove the single quotes afeter decoding
+        # remove the single quotes after decoding
         if remove_quotes:
             return decode_str[1:-1]
         return decode_str

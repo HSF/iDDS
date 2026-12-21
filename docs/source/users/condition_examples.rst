@@ -49,7 +49,7 @@ Here are examples how to define custom conditions with work attributes
     assert(work1.get_not_custom_condition_status() is False)
 
 
-2. condtions combination
+2. conditions combination
 
 Here are conditions iDDS supports
 
@@ -72,7 +72,7 @@ Here are conditions iDDS supports
          = CompositeCondition(operator=ConditionOperator.And, conditions=[cond], true_works=[true_work], false_works=[false_work])
 
 
-    # combine multiple condtions into one condition
+    # combine multiple conditions into one condition
     and_cond = AndCondition(conditions=[work5.is_terminated], true_works=[work6])
     or_cond = OrCondition(conditions=[work7.is_terminated, work8.is_terminated], true_works=[work9])
     conds = AndCondition(conditions=[work1.is_finished, work2.is_started],

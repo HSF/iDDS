@@ -124,7 +124,7 @@ def psql_convert_decimal_to_float(dbapi_conn, connection_rec):
 
 
 def my_on_connect(dbapi_con, connection_record):
-    """ Adds information to track performance and ressource by module.
+    """ Adds information to track performance and resource by module.
         Info are recorded in the V$SESSION and V$SQLAREA views.
     """
     caller = basename(sys.argv[0])

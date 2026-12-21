@@ -272,7 +272,7 @@ class BaseRestClient(object):
                                     data = json_loads(result.text)
                                     raise exceptions.IDDSException(**data)
                                 else:
-                                    raise exceptions.IDDSException("Unknow exception: %s" % (result.text))
+                                    raise exceptions.IDDSException("Unknown exception: %s" % (result.text))
                         except AttributeError:
                             raise exceptions.IDDSException(result.text)
                     elif result.status_code in [HTTP_STATUS_CODE.BadRequest,
@@ -293,7 +293,7 @@ class BaseRestClient(object):
                                     data = json_loads(result.text)
                                     raise exceptions.IDDSException(**data)
                                 else:
-                                    raise exceptions.IDDSException("Unknow exception: %s" % (result.text))
+                                    raise exceptions.IDDSException("Unknown exception: %s" % (result.text))
                         except AttributeError:
                             raise exceptions.IDDSException(result.text)
         if result is None:

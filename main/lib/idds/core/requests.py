@@ -427,7 +427,7 @@ def get_requests_by_status_type(status, request_type=None, time_period=None, loc
     :param status: list of status of the request data.
     :param request_type: The type of the request data.
     :param time_period: Delay of seconds before last update.
-    :param locking: Wheter to lock requests to avoid others get the same request.
+    :param locking: Whether to lock requests to avoid others get the same request.
     :param bulk_size: Size limitation per retrieve.
     :param to_json: return json format.
 

@@ -99,7 +99,7 @@ def migrate():
             # req = convert_old_req_2_workflow_req(req)
             print(req['status'])
             if req['status'] in [RequestStatus.Finished]:
-                print('request stutus: %s, skip' % str(req['status']))
+                print('request status: %s, skip' % str(req['status']))
                 continue
 
             workflow = req['request_metadata']['workflow']
