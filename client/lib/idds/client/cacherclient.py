@@ -59,7 +59,7 @@ class CacherClient(BaseRestClient):
         # import json
         # print(json.dumps(data))
         # response = self.get_request_response(url, type='POST', data=data)
-        requests.post(url, data=content, verify=False)
+        requests.post(url, data=content, verify=self.verify)
         return url
 
     def download(self, filename):
@@ -80,7 +80,7 @@ class CacherClient(BaseRestClient):
         with open(filename, 'w') as fp:
             fp.write(content)
         """
-        response = requests.get(url, verify=False)
+        response = requests.get(url, verify=self.verify)
         # print(response)
         # print(response.text)
         if response and response.text:

@@ -30,7 +30,37 @@ except ImportError:
 from idds.common import exceptions
 from idds.common.constants import HTTP_STATUS_CODE
 from idds.common.utils import json_dumps, json_loads, get_proxy_path
-from idds.common.authentication import OIDCAuthenticationUtils
+from idds.common.authentication import OIDCAuthenticationUtils, should_verify
+
+
+# Fallback CA directories (hashed, CApath style) tried in order when X509_CERT_DIR is not set.
+DEFAULT_CA_DIRS = ['/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase/etc/grid-security-emi/certificates',
+                   '/etc/grid-security/certificates']
+
+
+def get_ssl_verify(no_verify=False, ssl_verify=None):
+    """
+    Get the value for the 'verify' argument of requests.
+
+    Order:
+      1. no_verify or IDDS_AUTH_NO_VERIFY set: False (verification disabled).
+      2. IDDS_AUTH_SSL_VERIFY or ssl_verify: that CA bundle file or CA directory.
+      3. X509_CERT_DIR, if it is an existing directory.
+      4. The first existing directory in DEFAULT_CA_DIRS.
+      5. True (requests' default CA bundle).
+    """
+    verify = should_verify(no_verify=no_verify, ssl_verify=ssl_verify)
+    if verify is not True:
+        return verify
+
+    ca_dirs = []
+    if os.environ.get('X509_CERT_DIR', None):
+        ca_dirs.append(os.environ['X509_CERT_DIR'])
+    ca_dirs += DEFAULT_CA_DIRS
+    for ca_dir in ca_dirs:
+        if ca_dir and os.path.isdir(ca_dir):
+            return ca_dir
+    return True
 
 
 class BaseRestClient(object):
@@ -58,6 +88,8 @@ class BaseRestClient(object):
         self.oidc_token = None
         self.vo = None
         self.auth_setup = False
+        no_verify = False
+        ssl_verify = None
         if self.auth:
             if 'auth_type' in self.auth:
                 self.auth_type = self.auth['auth_type']
@@ -71,6 +103,12 @@ class BaseRestClient(object):
                 self.vo = self.auth['vo']
             if 'auth_setup' in self.auth:
                 self.auth_setup = self.auth['auth_setup']
+            if 'no_verify' in self.auth:
+                no_verify = self.auth['no_verify']
+            if 'ssl_verify' in self.auth:
+                ssl_verify = self.auth['ssl_verify']
+
+        self.verify = get_ssl_verify(no_verify=no_verify, ssl_verify=ssl_verify)
 
         self.check_auth()
 
@@ -205,25 +243,25 @@ class BaseRestClient(object):
             try:
                 if self.auth_type in ['x509_proxy']:
                     if type == 'GET':
-                        result = self.session.get(url, cert=(self.client_proxy, self.client_proxy), timeout=self.timeout, headers=headers, verify=False)
+                        result = self.session.get(url, cert=(self.client_proxy, self.client_proxy), timeout=self.timeout, headers=headers, verify=self.verify)
                     elif type == 'PUT':
-                        result = self.session.put(url, cert=(self.client_proxy, self.client_proxy), data=json_dumps(data), timeout=self.timeout, headers=headers, verify=False)
+                        result = self.session.put(url, cert=(self.client_proxy, self.client_proxy), data=json_dumps(data), timeout=self.timeout, headers=headers, verify=self.verify)
                     elif type == 'POST':
-                        result = self.session.post(url, cert=(self.client_proxy, self.client_proxy), data=json_dumps(data), timeout=self.timeout, headers=headers, verify=False)
+                        result = self.session.post(url, cert=(self.client_proxy, self.client_proxy), data=json_dumps(data), timeout=self.timeout, headers=headers, verify=self.verify)
                     elif type == 'DEL':
-                        result = self.session.delete(url, cert=(self.client_proxy, self.client_proxy), data=json_dumps(data), timeout=self.timeout, headers=headers, verify=False)
+                        result = self.session.delete(url, cert=(self.client_proxy, self.client_proxy), data=json_dumps(data), timeout=self.timeout, headers=headers, verify=self.verify)
                     else:
                         return
                 elif self.auth_type in ['oidc']:
                     if auth_setup_step:
                         if type == 'GET':
-                            result = self.session.get(url, timeout=self.timeout, headers=headers, verify=False)
+                            result = self.session.get(url, timeout=self.timeout, headers=headers, verify=self.verify)
                         elif type == 'PUT':
-                            result = self.session.put(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=False)
+                            result = self.session.put(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=self.verify)
                         elif type == 'POST':
-                            result = self.session.post(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=False)
+                            result = self.session.post(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=self.verify)
                         elif type == 'DEL':
-                            result = self.session.delete(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=False)
+                            result = self.session.delete(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=self.verify)
                         else:
                             return
                     else:
@@ -231,13 +269,13 @@ class BaseRestClient(object):
                         headers['X-IDDS-Auth-Token'] = id_token
 
                         if type == 'GET':
-                            result = self.session.get(url, timeout=self.timeout, headers=headers, verify=False)
+                            result = self.session.get(url, timeout=self.timeout, headers=headers, verify=self.verify)
                         elif type == 'PUT':
-                            result = self.session.put(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=False)
+                            result = self.session.put(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=self.verify)
                         elif type == 'POST':
-                            result = self.session.post(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=False)
+                            result = self.session.post(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=self.verify)
                         elif type == 'DEL':
-                            result = self.session.delete(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=False)
+                            result = self.session.delete(url, data=json_dumps(data), timeout=self.timeout, headers=headers, verify=self.verify)
                         else:
                             return
             except requests.exceptions.ConnectionError as error:
