@@ -16,7 +16,7 @@ import base64
 import json
 import logging
 import pickle
-import urllib
+import urllib.parse
 import zlib
 import inspect
 from enum import Enum
